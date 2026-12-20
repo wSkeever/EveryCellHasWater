@@ -8,15 +8,14 @@ namespace EveryCellHasWater {
         if (!dataHandler) {
             return;
         }
-        auto cells = dataHandler->GetFormArray<RE::TESObjectCELL>();
+        auto cells = dataHandler->interiorCells;
+        ConsoleLog::GetSingleton()->Print("Found %zu cells", cells.size());
         for (auto* cell : cells) {
             if (!cell) {
                 continue;
             }
-            if (!cell->IsInteriorCell()) {
-                continue;
-            }
             cell->cellFlags |= TESObjectCELL::Flag::kHasWater;
+            ConsoleLog::GetSingleton()->Print("Set HasWater flag for cell: %s", cell->GetName());
         }
     }
 
